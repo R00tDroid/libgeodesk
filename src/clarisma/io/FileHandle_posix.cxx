@@ -143,8 +143,8 @@ std::string FileHandle::errorMessage()
     char* p = strerror_r(errno, buf, sizeof(buf));
     return std::string(p);
 #else
-    int res = strerror_r(errno, buf, sizeof(buf));
-    return std::string(res == 0 ? buf : "Error while retrieving message");
+    char* res = strerror_r(errno, buf, sizeof(buf));
+    return std::string(res == nullptr ? buf : "Error while retrieving message");
 #endif
 }
 
@@ -156,7 +156,7 @@ std::string FileHandle::errorMessage(const char* fileName)
 #if defined(__GLIBC__) && defined(_GNU_SOURCE)
     msg = strerror_r(errno, buf, sizeof(buf));
 #else
-    int res = strerror_r(errno, buf, sizeof(buf));
+    char* res = strerror_r(errno, buf, sizeof(buf));
     msg = (res == 0) ? buf : "Error while retrieving message";
 #endif
 
