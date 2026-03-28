@@ -17,9 +17,6 @@ namespace Threads
         #ifdef _WIN32
         HANDLE hThread = reinterpret_cast<HANDLE>(thread.native_handle());
         TerminateThread(hThread, 0);
-        #else
-        pthread_t nativeThread = thread.native_handle();
-        pthread_cancel(nativeThread);
         #endif
     }
 }
